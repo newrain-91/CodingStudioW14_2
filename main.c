@@ -2,56 +2,56 @@
 #include <stdlib.h>
 #include <string.h>
 
-char GRADE[3][10]={"Deluxe", "Luxury", "Suite"}; // ê°ì‹¤ë“±ê¸‰ ëª…ì¹­ 
+char GRADE[3][10]={"Deluxe", "Luxury", "Suite"}; // °´½Çµî±Ş ¸íÄª 
 
-struct st_card{		// ê°ì‹¤ ê´€ë¦¬ ì¹´ë“œ ë ˆì½”ë“œ
-  int no;		// ê°ì‹¤ë²ˆí˜¸ (3ìë¦¬ ìˆ«ì)
-  int grade; // ê°ì‹¤ ë“±ê¸‰ (1:deluxe, 2:luxury, 3:suite)
-  int capa;		// ìˆ˜ìš©ìµœëŒ€ì¸ì› (2~10ëª…)
-  char name[20];	// ì˜ˆì•½ì ì„±ëª…				
-  int person;		// ì˜ˆì•½ ì¸ì›
+struct st_card{		// °´½Ç °ü¸® Ä«µå ·¹ÄÚµå
+  int no;		// °´½Ç¹øÈ£ (3ÀÚ¸® ¼ıÀÚ)
+  int grade; // °´½Ç µî±Ş (1:deluxe, 2:luxury, 3:suite)
+  int capa;		// ¼ö¿ëÃÖ´ëÀÎ¿ø (2~10¸í)
+  char name[20];	// ¿¹¾àÀÚ ¼º¸í				
+  int person;		// ¿¹¾à ÀÎ¿ø
 };
 
-int loadCards(struct st_card* p[]);		// ê°ì‹¤ì •ë³´ ì½ê¸°
-void listCards(struct st_card* p[], int n);	// ê°ì‹¤ ëª©ë¡ ì¶œë ¥
-void makeReserve(struct st_card* p[], int n);		// ê°ì‹¤ ì˜ˆì•½
-void cancelReserve(struct st_card* p[], int n);	// ì˜ˆì•½ ì·¨ì†Œ
-void findCards(struct st_card* p[], int n);	// ê°ì‹¤ ê²€ìƒ‰
-void saveReport(struct st_card* p[], int n);	// ë³´ê³ ì„œ ì €ì¥
-void findRoom(struct st_card* p[], int n);	// ë¹ˆ ê°ì‹¤ ì°¾ê¸°
-int addCards(struct st_card* p[], int n);	// ê°ì‹¤ ì¶”ê°€ 
+int loadCards(struct st_card* p[]);		// °´½ÇÁ¤º¸ ÀĞ±â
+void listCards(struct st_card* p[], int n);	// °´½Ç ¸ñ·Ï Ãâ·Â
+void makeReserve(struct st_card* p[], int n);		// °´½Ç ¿¹¾à
+void cancelReserve(struct st_card* p[], int n);	// ¿¹¾à Ãë¼Ò
+void findCards(struct st_card* p[], int n);	// °´½Ç °Ë»ö
+void saveReport(struct st_card* p[], int n);	// º¸°í¼­ ÀúÀå
+void findRoom(struct st_card* p[], int n);	// ºó °´½Ç Ã£±â
+int addCards(struct st_card* p[], int n);	// °´½Ç Ãß°¡ 
 
 int main(){
-  struct st_card* cards[50]; 	// ìµœëŒ€ 50ê°œì˜ ê°ì‹¤ì„ ê´€ë¦¬í•  ìˆ˜ ìˆëŠ” êµ¬ì¡°ì²´ í¬ì¸í„° ë°°ì—´
-  int count;	// í˜„ì¬ ë“±ë¡ëœ ì¹´ë“œ ìˆ˜
-  int menu;	// ë©”ë‰´ë²ˆí˜¸
-  count = loadCards(cards);	// ì‹œì‘ ì „ì— íŒŒì¼ë¡œë¶€í„° ê°ì‹¤ ë¦¬ìŠ¤íŠ¸ë¥¼ ëª¨ë‘ ì½ì–´ì˜¨ë‹¤.
+  struct st_card* cards[50]; 	// ÃÖ´ë 50°³ÀÇ °´½ÇÀ» °ü¸®ÇÒ ¼ö ÀÖ´Â ±¸Á¶Ã¼ Æ÷ÀÎÅÍ ¹è¿­
+  int count;	// ÇöÀç µî·ÏµÈ Ä«µå ¼ö
+  int menu;	// ¸Ş´º¹øÈ£
+  count = loadCards(cards);	// ½ÃÀÛ Àü¿¡ ÆÄÀÏ·ÎºÎÅÍ °´½Ç ¸®½ºÆ®¸¦ ¸ğµÎ ÀĞ¾î¿Â´Ù.
   while(1)
   {
-    // ë©”ë‰´ ì¶œë ¥
-    printf("\n[1]ê°ì‹¤ëª©ë¡ [2]ì˜ˆì•½ [3]ì˜ˆì•½ì·¨ì†Œ [4]ê²€ìƒ‰ [5]ì €ì¥ [6]ë¹ˆê°ì‹¤ì°¾ê¸° [7]ê°ì‹¤ì¶”ê°€ [0]ì¢…ë£Œ >> ");
-    scanf("%d",&menu);	// ë©”ë‰´ë¥¼ ì½ìŒ
+    // ¸Ş´º Ãâ·Â
+    printf("\n[1]°´½Ç¸ñ·Ï [2]¿¹¾à [3]¿¹¾àÃë¼Ò [4]°Ë»ö [5]ÀúÀå [6]ºó°´½ÇÃ£±â [7]°´½ÇÃß°¡ [0]Á¾·á >> ");
+    scanf("%d",&menu);	// ¸Ş´º¸¦ ÀĞÀ½
 
     if(menu==1){
-      listCards(cards, count);	// ê°ì‹¤ ëª©ë¡ ì¶œë ¥
+      listCards(cards, count);	// °´½Ç ¸ñ·Ï Ãâ·Â
     }
     else if(menu==2){
-      makeReserve(cards, count);	// ì˜ˆì•½í•˜ê¸°
+      makeReserve(cards, count);	// ¿¹¾àÇÏ±â
     }
     else if(menu==3){
-      cancelReserve(cards, count); // ì˜ˆì•½ ì·¨ì†Œ
+      cancelReserve(cards, count); // ¿¹¾à Ãë¼Ò
     }
     else if(menu==4){
-      findCards(cards, count);	// ê²€ìƒ‰
+      findCards(cards, count);	// °Ë»ö
     }
     else if(menu==5){
-      saveReport(cards, count);	// ë³´ê³ ì„œ ì €ì¥
+      saveReport(cards, count);	// º¸°í¼­ ÀúÀå
     }
     else if(menu==6){
-      findRoom(cards, count);	// ë¹ˆ ê°ì‹¤ ì°¾ê¸°
+      findRoom(cards, count);	// ºó °´½Ç Ã£±â
     }
     else if(menu==7){
-      count = addCards(cards, count);	// ê°ì‹¤ ì¶”ê°€
+      count = addCards(cards, count);	// °´½Ç Ãß°¡
     }
     else {
       break;
@@ -71,46 +71,67 @@ int loadCards(struct st_card* p[]){
     n++;
   }
   fclose(file);
-  printf("%dê°œì˜ ê°ì‹¤ ì •ë³´ë¥¼ ì½ì—ˆìŠµë‹ˆë‹¤.\n",n);
+  printf("%d°³ÀÇ °´½Ç Á¤º¸¸¦ ÀĞ¾ú½À´Ï´Ù.\n",n);
   return n;
 }
 
 void listCards(struct st_card * p[], int n){
   int i;
-  printf("\nì „ì²´ ê°ì‹¤ ëª©ë¡ì…ë‹ˆë‹¤.\n");
-  printf("ê°ì‹¤ë²ˆí˜¸ / ë“±ê¸‰ / ìµœëŒ€ì¸ì› / ì˜ˆì•½ìƒí™©\n");
+  printf("\nÀüÃ¼ °´½Ç ¸ñ·ÏÀÔ´Ï´Ù.\n");
+  printf("°´½Ç¹øÈ£ / µî±Ş / ÃÖ´ëÀÎ¿ø / ¿¹¾à»óÈ²\n");
 
   for(i=0; i<n; i++){
-    printf("%dí˜¸ / %s / %dëª… / ", p[i]->no, GRADE[p[i]->grade-1], p[i]->capa);
+    printf("%dÈ£ / %s / %d¸í / ", p[i]->no, GRADE[p[i]->grade-1], p[i]->capa);
     if(p[i]->person > 0)
-      printf("ì˜ˆì•½ : %s %dëª…\n",p[i]->name, p[i]->person);
+      printf("¿¹¾à : %s %d¸í\n",p[i]->name, p[i]->person);
     else
-      printf("ì˜ˆì•½ì—†ìŒ\n");
+      printf("¿¹¾à¾øÀ½\n");
   }
 }
 
 // 15-5
 void makeReserve(struct st_card* p[], int n){
   char name[20];
-  struct st_card* rp; // ì˜ˆì•½í•  ì¹´ë“œë ˆì½”ë“œ êµ¬ì¡°ì²´ì˜ í¬ì¸í„°ê°’
+  struct st_card* rp; // ¿¹¾àÇÒ Ä«µå·¹ÄÚµå ±¸Á¶Ã¼ÀÇ Æ÷ÀÎÅÍ°ª
   int i, roomno, newperson;
 
-  printf("ì˜ˆì•½í•˜ì‹¤ ê³ ê° ì´ë¦„ì€? >> ");
+  printf("¿¹¾àÇÏ½Ç °í°´ ÀÌ¸§Àº? >> ");
   scanf("%s", name);
-  printf("ì˜ˆì•½ ì¸ì›ìˆ˜ë¥¼ ì…ë ¥í•˜ì‹œì˜¤. >> ");
+  printf("¿¹¾à ÀÎ¿ø¼ö¸¦ ÀÔ·ÂÇÏ½Ã¿À. >> ");
   scanf("%d", &newperson); 
-  printf("ì˜ˆì•½í•˜ì‹¤ ê°ì‹¤ ë²ˆí˜¸ëŠ”? >> ");
-  scanf("%d", &roomno);
 
-  for(i=0;i<n;i++){
-    if(p[i]->no==roomno){
-      rp=p[i];
-      break;
+  while (1){
+    printf("¿¹¾àÇÏ½Ç °´½Ç ¹øÈ£´Â? >> ");
+    scanf("%d", &roomno);
+
+    rp = NULL;
+
+    for(i=0;i<n;i++){
+      if(p[i]->no==roomno){
+        rp=p[i];
+        break;
+      }
     }
+
+    if (rp == NULL){
+      printf("¿¹¾àºÒ°¡(°´½Ç¹øÈ£ ¿À·ù)\n");
+      continue;
+    }
+    if (rp->person > 0){
+      printf("¿¹¾àºÒ°¡(¿¹¾àµÈ °´½Ç)\n");
+      continue;
+    }
+    if (rp->capa < newperson){
+      printf("¿¹¾àºÒ°¡(ÀÎ¿ø ÃÊ°ú)\n");
+      continue;
+    }
+
+    rp->person = newperson;
+    strcpy(rp->name, name);
+    printf("¿¹¾à¿Ï·á!\n");
+    
+    break;
   }
-  rp->person = newperson;
-  strcpy(rp->name, name);
-  printf("ì˜ˆì•½ì™„ë£Œ!\n");
 }
 
 // 15-6
