@@ -171,8 +171,29 @@ void cancelReserve(struct st_card* p[], int n){
 
 // 15-7
 void findCards(struct st_card * p[], int n){
+  int count = 0;
+  char search[20];
 
+  while (1){
+    printf("검색하려는 고객 이름을 2글자 이상 입력하세요. >> ");
+    scanf("%s", search);
+
+    if (strlen(search) >= 2){
+      break;
+    }
+  }
+
+  printf("객실번호 / 등급 / 예약자 / 예약인원 / 최대인원\n");
+
+  for (int i=0;i<n;i++){
+    if (strstr(p[i]->name, search) != NULL){
+      printf("%d호 / %s / %s / %d명 / %d명\n", p[i]->no, GRADE[p[i]->grade-1], p[i]->name, p[i]->person, p[i]->capa);
+      count++;
+    }
+  }
+  printf("%d명 검색됨\n", count);
 }
+
 // 15-8
 void saveReport(struct st_card* p[], int n){
 
