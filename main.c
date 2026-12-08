@@ -136,7 +136,37 @@ void makeReserve(struct st_card* p[], int n){
 
 // 15-6
 void cancelReserve(struct st_card* p[], int n){
+  struct st_card* rp;
+  int i, roomno, yesno;
 
+  printf("예약 취소하실 객실 번호는? >> ");
+  scanf("%d", &roomno);
+  
+  rp = NULL;
+
+  for(i=0;i<n;i++){
+    if(p[i]->no==roomno){
+      rp=p[i];
+      break;
+    }
+  }
+
+  if (rp == NULL || rp->person == 0){
+    printf("예약된 객실이 아닙니다.\n");
+    return;
+  }
+
+  printf("객실번호 / 등급 / 예약자 / 예약인원\n");
+  printf("%d호 / %s / %s / %d명\n", rp->no, GRADE[rp->grade-1], rp->name, rp->person);
+
+  printf("위 예약을 취소할까요? (YES 1, NO 0) >> ");
+  scanf("%d", &yesno);
+
+  if (yesno == 1){
+    strcpy(rp->name, "");
+    rp->person = 0;
+    printf("취소했습니다.\n");
+  }
 }
 
 // 15-7
