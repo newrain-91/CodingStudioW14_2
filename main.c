@@ -186,7 +186,7 @@ void findCards(struct st_card * p[], int n){
   printf("객실번호 / 등급 / 예약자 / 예약인원 / 최대인원\n");
 
   for (int i=0;i<n;i++){
-    if (strstr(p[i]->name, search) != NULL){
+    if (p[i]->person > 0 && strstr(p[i]->name, search) != NULL){
       printf("%d호 / %s / %s / %d명 / %d명\n", p[i]->no, GRADE[p[i]->grade-1], p[i]->name, p[i]->person, p[i]->capa);
       count++;
     }
@@ -278,6 +278,50 @@ void findRoom(struct st_card* p[], int n){
 
 // 15-10
 int addCards(struct st_card* p[], int n){
+  int addNum, grade, capa;
 
+  while (1){
+    int dup = 0;
+    int cont = 0;
+
+    printf("추가할 객실번호는? >> ");
+    scanf("%d", &addNum);
+
+    for (int i=0;i<n;i++){
+      if (p[i]->no == addNum){
+        dup = 1;
+      }
+
+      if (p[i]->no == addNum - 1){
+        cont = 1;
+      }
+    }
+
+    if (dup == 1){
+      printf("이미 등록된 객실번호입니다.\n");
+      continue;
+    }
+
+    if (cont == 0){
+      printf("연속적인 객실번호가 아닙니다.\n");
+      continue;
+    }
+
+    break;
+  }
+  
+  printf("객실등급(Deluxe 1, Luxury 2. Suite 3)과 최대인원을 입력하세요 >> ");
+  scanf("%d %d", &grade, &capa);
+
+  p[n] = (struct st_card*)malloc(sizeof(struct st_card));
+
+  p[n]->no = addNum;
+  p[n]->grade = grade;
+  p[n]->capa = capa;
+  p[n]->person = 0;
+  strcpy(p[n]->name, "");
+
+  printf("객실을 추가하였습니다.\n");
+  
   return n+1;
 }
