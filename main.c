@@ -247,11 +247,33 @@ void saveReport(struct st_card* p[], int n){
   fprintf(file, "예약 인원 합계 : %d명\n", total);
 
   fclose(file);
+
+  printf("저장되었습니다.\n");
 }	
 
 //15-9
 void findRoom(struct st_card* p[], int n){
+  int person, room_want;
+  int count = 0;
 
+  printf("투숙 인원수는? >> ");
+  scanf("%d", &person);
+
+  printf("원하시는 객실 등급은? (Deluxe 1, Luxury 2. Suite 3, 무관 0) >> ");
+  scanf("%d", &room_want);
+
+  printf("객실번호 / 등급 / 최대인원\n");
+
+  for (int i=0;i<n;i++){
+    if (p[i]->person == 0 && p[i]->capa >= person){
+      if (room_want == 0 || p[i]->grade == room_want){
+        printf("%d호 / %s / %d명\n", p[i]->no, GRADE[p[i]->grade-1], p[i]->capa);
+        count++;
+      }
+    }
+  }
+
+  printf("총 %d개의 객실이 예약 가능합니다.\n", count);
 }
 
 // 15-10
