@@ -196,7 +196,57 @@ void findCards(struct st_card * p[], int n){
 
 // 15-8
 void saveReport(struct st_card* p[], int n){
+  FILE* file;
+  int room_count, reserve_count, person_count, remain;
+  int total = 0;
 
+  file = fopen("rooms_report.txt", "w");
+
+  fprintf(file, "객실 현황 보고서\n\n");
+
+  for (int i=1;i<=3;i++){
+    room_count = 0;
+    reserve_count = 0;
+    person_count = 0;
+    remain = 0;
+
+    for (int j=0;j<n;j++){
+      if (p[j]->grade == i){
+        room_count++;
+
+        if (p[j]->person > 0){
+          reserve_count++;
+          person_count += p[j]->person;
+        }
+        else{
+          remain += p[j]->capa;
+        }
+      }
+    }
+
+    fprintf(file, "객실등급 : %s\n", GRADE[i - 1]);
+    fprintf(file, "1. 객실 수 : 총 %d실 중 %d실 예약 중\n", room_count, reserve_count);
+    fprintf(file, "2. 예약 고객 : 총 %d명\n", person_count);
+    fprintf(file, "3. 남은 최대수용 고객 : 총 %d명\n\n", remain);
+  }
+
+  fprintf(file, "객실 예약 목록\n");
+  fprintf(file, "객실번호 / 등급 / 최대인원 / 예약상황\n");
+
+  for (int i=0;i<n;i++){
+    fprintf(file, "%d호 / %s / %d명 / ", p[i]->no, GRADE[p[i]->grade-1], p[i]->capa);
+
+    if (p[i]->person > 0){
+      fprintf(file, "예약 : %s %d명\n", p[i]->name, p[i]->person);
+      total += p[i]->person;
+    }
+    else{
+      fprintf(file, "예약없음\n");
+    }
+  }
+  fprintf(file, "예약 인원 합계 : %d명\n", total);
+
+  fclose(file);
 }	
 
 //15-9
